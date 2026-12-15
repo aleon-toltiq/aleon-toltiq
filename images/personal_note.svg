@@ -1,13 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="50" viewBox="0 0 640 50">
-  <g font-family="'Comic Sans MS','Comic Sans',Chalkboard,ChalkboardSE-Regular,'Marker Felt',cursive" font-weight="bold" font-size="26">
-    <text x="345" y="34" text-anchor="end" fill="#32cd32">My name is Alix and I like</text>
-    <g fill="#ff2e88">
-      <text x="355" y="34">Python 🐍<animate attributeName="opacity" values="1;0;0;0" keyTimes="0;0.25;0.5;0.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/></text>
-      <text x="355" y="34" opacity="0">bagels 🥯<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.25;0.5;0.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/></text>
-      <text x="355" y="34" opacity="0">tiny side quests<animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.25;0.5;0.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/></text>
-      <text x="355" y="34" opacity="0">green CI ✅<animate attributeName="opacity" values="0;0;0;1" keyTimes="0;0.25;0.5;0.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/></text>
-      <!-- blink! -->
-      <animate attributeName="fill-opacity" values="1;0.15" calcMode="discrete" dur="0.5s" repeatCount="indefinite"/>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="50" viewBox="0 0 720 50">
+  <g font-family="'Comic Sans MS','Comic Sans',Chalkboard,ChalkboardSE-Regular,'Marker Felt',cursive" font-weight="bold" font-size="26" fill="#32cd32" text-anchor="middle">
+    <text x="360" y="34" opacity="1">My name is Alix and I like <tspan fill="#ff2e88">Python 🐍<animate attributeName="fill-opacity" values="1;0.15" calcMode="discrete" dur="0.5s" repeatCount="indefinite"/></tspan><animate attributeName="opacity" values="1;0;0;0" keyTimes="0;0.25;0.5;0.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/></text>
+    <text x="360" y="34" opacity="0">My name is Alix and I like <tspan fill="#ff2e88">bagels 🥯<animate attributeName="fill-opacity" values="1;0.15" calcMode="discrete" dur="0.5s" repeatCount="indefinite"/></tspan><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;0.25;0.5;0.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/></text>
+    <text x="360" y="34" opacity="0">My name is Alix and I like <tspan fill="#ff2e88">tiny side quests<animate attributeName="fill-opacity" values="1;0.15" calcMode="discrete" dur="0.5s" repeatCount="indefinite"/></tspan><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.25;0.5;0.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/></text>
+    <text x="360" y="34" opacity="0">My name is Alix and I like <tspan fill="#ff2e88">green CI ✅<animate attributeName="fill-opacity" values="1;0.15" calcMode="discrete" dur="0.5s" repeatCount="indefinite"/></tspan><animate attributeName="opacity" values="0;0;0;1" keyTimes="0;0.25;0.5;0.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/></text>
   </g>
 </svg>
