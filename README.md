@@ -58,36 +58,148 @@
 <div align="center">
   <img height="90" src="images/game_header.svg" alt="The Friday Build: insert coin to play" />
   <br />
-  <sub>a choose-your-own-adventure in 1 README · click a choice to play · collect all 6 endings</sub>
+  <sub>4 bosses · 4 Python gotchas · one wrong answer and it's game over · no peeking, no running the code</sub>
 </div>
 
 > 🦆 **It's 4:59pm on a Friday.** You are the rubber duck on Alix's desk.
-> The CI badge just turned **red**. Alix looks at you. You look at Alix. What do you do?
+> CI is **red**: four tests are failing, and each one is guarded by a Python gotcha.
+> Beat all four bosses before 5:01pm. Answer wrong and you start over.
 
 <details>
-<summary>🐍 <b>Read the traceback</b></summary>
+<summary>🪙 <b>INSERT COIN</b></summary>
 <blockquote>
 
-You squint at the logs. Line 42: `KeyError: 'bagels'`. Somebody removed bagels from the config and forgot to tell the code.
+**🦠 BOSS 1: The Haunted Pond**
+
+The first red test. A function that adds a duck to a pond. Simple. Too simple.
+
+```python
+def add_duck(name, pond=[]):
+    pond.append(name)
+    return pond
+
+add_duck("Quackers")
+print(add_duck("Bill"))
+```
+
+What does it print?
 
 <details>
-<summary>🔧 <b>Fix the config</b></summary>
+<summary><b>A)</b> <code>['Bill']</code></summary>
 <blockquote>
 
-You quack the fix into existence. Pytest runs. Dots everywhere. **All green.** ✅
-
-🏆 **ENDING 1 of 6: The Honest Debugger.** Alix logs off at 5:01pm, a legend.
+💀 **GAME OVER: Fresh Pond Fallacy.** When exactly is that <code>[]</code> created? Back to the start!
 
 </blockquote>
 </details>
 
 <details>
-<summary>🫵 <b>Blame the intern</b></summary>
+<summary><b>B)</b> <code>['Quackers', 'Bill']</code></summary>
 <blockquote>
 
-There is no intern. There has never been an intern. You are a duck.
+✅ **Correct!** Default arguments are created *once*, when the function is defined, so every call shares the same haunted pond.
 
-💀 **ENDING 2 of 6: Existential Quackdown.** GAME OVER. Insert another coin?
+**🐉 BOSS 2: The Lambda Loop**
+
+Three quack functions, each supposed to remember its own number. They have… opinions.
+
+```python
+quacks = [lambda: i for i in range(3)]
+print([q() for q in quacks])
+```
+
+What does it print?
+
+<details>
+<summary><b>A)</b> <code>[0, 1, 2]</code></summary>
+<blockquote>
+
+💀 **GAME OVER: Too Trusting.** The lambdas don't look up <code>i</code> when they're made… Back to the start!
+
+</blockquote>
+</details>
+
+<details>
+<summary><b>B)</b> <code>[3, 3, 3]</code></summary>
+<blockquote>
+
+💀 **GAME OVER: Off By One.** So close. Where does <code>range(3)</code> actually stop? Back to the start!
+
+</blockquote>
+</details>
+
+<details>
+<summary><b>C)</b> <code>[2, 2, 2]</code></summary>
+<blockquote>
+
+✅ **Correct!** Closures bind *late*: every lambda reads <code>i</code> when it's called, and by then the loop has left it at 2.
+
+**👾 BOSS 3: The Cloned Pond**
+
+A grid of ponds, one duck dropped in the corner. QA reports ducks *everywhere*.
+
+```python
+ponds = [[0] * 3] * 3
+ponds[0][0] = "🦆"
+print(ponds)
+```
+
+What does it print?
+
+<details>
+<summary><b>A)</b> <code>[['🦆', 0, 0], ['🦆', 0, 0], ['🦆', 0, 0]]</code></summary>
+<blockquote>
+
+✅ **Correct!** <code>* 3</code> copied the *same* inner list three times, so all three rows are one list wearing a trench coat.
+
+**👹 FINAL BOSS: The Banker's Duck**
+
+Last red test. The invoice totals are off by one cent and the accountant duck is *furious*.
+
+```python
+print(round(2.5), round(3.5))
+```
+
+What does it print?
+
+<details>
+<summary><b>A)</b> <code>3 4</code></summary>
+<blockquote>
+
+💀 **GAME OVER: Rounded Up, Shut Down.** That's what school taught you. Python went to a different school. Back to the start!
+
+</blockquote>
+</details>
+
+<details>
+<summary><b>B)</b> <code>2 3</code></summary>
+<blockquote>
+
+💀 **GAME OVER: Truncated.** Python isn't chopping the decimals off here. Back to the start!
+
+</blockquote>
+</details>
+
+<details>
+<summary><b>C)</b> <code>3.0 4.0</code></summary>
+<blockquote>
+
+💀 **GAME OVER: Float Away.** <code>round()</code> with one argument hands back an <code>int</code>. Back to the start!
+
+</blockquote>
+</details>
+
+<details>
+<summary><b>D)</b> <code>2 4</code></summary>
+<blockquote>
+
+✅ **Correct!** Python rounds halves to the nearest *even* number (banker's rounding), so 2.5 → 2 and 3.5 → 4.
+
+🏆 **ALL GREEN. YOU BEAT THE FRIDAY BUILD.** ✅✅✅✅
+
+Alix logs off at 5:01pm. The duck is promoted to **Senior Duck** 🦆🎖️
+
+<sub>Speedrun rules: if you got here without a single game over, you may add "Certified Gotcha Hunter" to your LinkedIn. We won't check.</sub>
 
 </blockquote>
 </details>
@@ -96,29 +208,28 @@ There is no intern. There has never been an intern. You are a duck.
 </details>
 
 <details>
-<summary>🔁 <b>Re-run the job and hope</b></summary>
+<summary><b>B)</b> <code>[['🦆', 0, 0], [0, 0, 0], [0, 0, 0]]</code></summary>
 <blockquote>
 
-You click "Re-run all jobs" with your little duck foot. The spinner spins. And spins.
-
-<details>
-<summary>🔁 <b>Re-run it again</b></summary>
-<blockquote>
-
-Third time's the charm: it passes! Nobody changed anything. Nobody will ever know why.
-
-🎲 **ENDING 3 of 6: The Flaky Truce.** You win… for now. It will be back. It's always back.
+💀 **GAME OVER: One Duck, Many Ponds.** Ask yourself how many separate lists that line really made. Back to the start!
 
 </blockquote>
 </details>
 
 <details>
-<summary>☕ <b>Go get coffee</b></summary>
+<summary><b>C)</b> <code>[['🦆', '🦆', '🦆'], [0, 0, 0], [0, 0, 0]]</code></summary>
 <blockquote>
 
-You waddle to the kitchen. When you return, a library you depend on has shipped a patch release. The build is green.
+💀 **GAME OVER: Wrong Axis.** The duck didn't swim sideways. Back to the start!
 
-☕ **ENDING 4 of 6: Fortune Favors the Caffeinated.** Did you fix it? No. Do you get credit? Absolutely.
+</blockquote>
+</details>
+
+<details>
+<summary><b>D)</b> <code>TypeError</code></summary>
+<blockquote>
+
+💀 **GAME OVER: Panic Quack.** Python is perfectly happy to run this. Too happy. Back to the start!
 
 </blockquote>
 </details>
@@ -127,29 +238,31 @@ You waddle to the kitchen. When you return, a library you depend on has shipped 
 </details>
 
 <details>
-<summary>🚀 <b>Force-push to main and log off</b></summary>
+<summary><b>D)</b> <code>NameError</code></summary>
 <blockquote>
 
-You whisper "it works on my machine" and slam the laptop shut.
+💀 **GAME OVER: Scope Creep.** The comprehension keeps <code>i</code> alive for its lambdas. Back to the start!
 
-<details>
-<summary>👀 <b>Check Slack on Monday</b></summary>
-<blockquote>
-
-847 unread messages. The contribution snake from this very profile has escaped and eaten the staging database.
-
-🐍 **ENDING 5 of 6: Snake Eyes.** GAME OVER. Please return to the start and think about what you did.
+</blockquote>
+</details>
 
 </blockquote>
 </details>
 
 <details>
-<summary>🏝️ <b>Never check Slack again</b></summary>
+<summary><b>C)</b> <code>None</code></summary>
 <blockquote>
 
-You start a new life as a bath toy in a quiet seaside town. The waves are gentle. There is no CI here.
+💀 **GAME OVER: Lost at Sea.** The function definitely returns something. Back to the start!
 
-🌊 **ENDING 6 of 6: The Great Escape.** The secret ending! You found it. Here's a cookie: 🍪
+</blockquote>
+</details>
+
+<details>
+<summary><b>D)</b> <code>TypeError</code></summary>
+<blockquote>
+
+💀 **GAME OVER: False Alarm.** Python runs this without a peep. That's the scary part. Back to the start!
 
 </blockquote>
 </details>
