@@ -3,10 +3,10 @@
   <img src="images/welcome.svg" width="100%" alt="Welcome to my GitHub Profile" />
   <br />
   <br />
-  <img height="50" src="images/personal_note.svg" alt="My name is Alix and I like TypeScript" />
+  <img height="50" src="images/personal_note.svg" alt="My name is Alix and I like Python" />
   <br />
   <br />
-  <sub>🗽 coding from New York City &nbsp;·&nbsp; 🛠️ building things at ToltIQ &nbsp;·&nbsp; 💾 mostly TypeScript</sub>
+  <sub>🗽 coding from New York City &nbsp;·&nbsp; 🛠️ building things at ToltIQ &nbsp;·&nbsp; 🐍 mostly Python</sub>
   <br />
   <br />
   <img src="images/rainbow_divider.svg" width="100%" alt="" />
