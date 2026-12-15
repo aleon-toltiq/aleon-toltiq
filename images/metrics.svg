@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="160" viewBox="0 0 480 160">
+  <!-- Placeholder: the "Code stats" GitHub Action overwrites this file on its first run. -->
+  <rect x="2" y="2" width="476" height="156" rx="12" fill="#0d0433" stroke="#32cd32" stroke-width="3" stroke-dasharray="10 6"/>
+  <g font-family="'Comic Sans MS','Comic Sans',Chalkboard,'Marker Felt',cursive" text-anchor="middle">
+    <text x="240" y="62" font-size="22" font-weight="bold" fill="#32cd32">Crunching the numbers…</text>
+    <text x="240" y="92" font-size="15" fill="#ff9a00">the hamsters are warming up their wheels 🐹</text>
+  </g>
+  <g transform="translate(240 125)" fill="#ffe600">
+    <circle cx="-24" r="6"><animate attributeName="opacity" values="1;0.2;1" dur="0.9s" repeatCount="indefinite"/></circle>
+    <circle cx="0" r="6"><animate attributeName="opacity" values="1;0.2;1" dur="0.9s" begin="-0.3s" repeatCount="indefinite"/></circle>
+    <circle cx="24" r="6"><animate attributeName="opacity" values="1;0.2;1" dur="0.9s" begin="-0.6s" repeatCount="indefinite"/></circle>
+  </g>
+</svg>

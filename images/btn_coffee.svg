@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31">
+  <rect width="88" height="31" fill="#3b1f0e"/>
+  <rect x="1" y="1" width="86" height="29" fill="none" stroke="#ff9a00" stroke-width="2"/>
+  <text x="15" y="21" text-anchor="middle" font-size="14" font-family="sans-serif">☕<animateTransform attributeName="transform" type="rotate" values="-8 15 15;8 15 15;-8 15 15" dur="1s" repeatCount="indefinite"/></text>
+  <g font-family="Verdana,Tahoma,sans-serif" font-weight="bold" fill="#ffe600">
+    <text x="55" y="13" text-anchor="middle" font-size="7.5">POWERED BY</text>
+    <text x="55" y="24" text-anchor="middle" font-size="8.5">COFFEE</text>
+  </g>
+</svg>

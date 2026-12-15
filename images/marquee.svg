@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="50" viewBox="0 0 800 50">
+  <text y="33" font-family="'Comic Sans MS','Comic Sans',Chalkboard,'Marker Felt',cursive" font-weight="bold" font-size="22" fill="#32cd32">
+    ★ Thanks for stopping by! ★ Come back soon ★ Don't forget to sign my guestbo— oh wait, I don't have one ★
+    <animate attributeName="x" from="800" to="-1200" dur="14s" repeatCount="indefinite"/>
+  </text>
+</svg>
