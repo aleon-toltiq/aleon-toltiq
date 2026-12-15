@@ -1,7 +1,7 @@
-# Regenerates images/metrics.svg (languages, commit calendar, coding habits).
-# Needs a repo secret METRICS_TOKEN: a classic personal access token with the
-# `repo` and `read:user` scopes, so stats include your private repositories.
-name: Code stats
+# Draws a snake that eats my contribution graph 🐍
+# Uses only the built-in GITHUB_TOKEN: no personal access token, and it only reads
+# the public contribution calendar that's already on my profile.
+name: Contribution snake
 
 on:
   schedule:
@@ -12,37 +12,25 @@ on:
     paths: [.github/workflows/code-stats.yml]
 
 permissions:
-  contents: write
+  contents: write # to publish the SVGs to the `output` branch
 
 jobs:
-  metrics:
+  snake:
     runs-on: ubuntu-latest
     steps:
-      - uses: lowlighter/metrics@latest
+      - name: Draw the snake
+        uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          user: aleon-toltiq
-          filename: images/metrics.svg
-          template: classic
-          base: header, activity, repositories
-          config_timezone: America/New_York
-          config_display: large
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-dark.svg?palette=github-dark&color_snake=#32cd32&color_dots=#161b22,#ff2e88,#ffe600,#33ff77,#00c8ff
+            dist/snake-light.svg?color_snake=#32cd32&color_dots=#ebedf0,#ff2e88,#ff9a00,#2bbf5c,#0096ff
 
-          # 🧮 which languages I actually write
-          plugin_languages: yes
-          plugin_languages_sections: most-used, recently-used
-          plugin_languages_details: bytes-size, percentage
-          plugin_languages_limit: 8
-
-          # 📅 a year of commits as a little isometric city
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-
-          # 🦉 night owl or early bird?
-          plugin_habits: yes
-          plugin_habits_facts: yes
-          plugin_habits_charts: yes
-          plugin_habits_days: 30
-
-          # ➕➖ lines added vs deleted
-          plugin_lines: yes
+      - name: Publish to the output branch
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+          keep_history: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

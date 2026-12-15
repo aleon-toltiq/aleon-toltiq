@@ -42,7 +42,10 @@
   <img height="80" src="images/stats_header.svg" alt="My Code Stats" />
   <br />
   <br />
-  <img src="images/metrics.svg" alt="Alix's languages, commit calendar and coding habits" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aleon-toltiq/aleon-toltiq/output/snake-dark.svg" />
+    <img src="https://raw.githubusercontent.com/aleon-toltiq/aleon-toltiq/output/snake-light.svg" alt="A snake eating my contribution graph" />
+  </picture>
   <br />
   <br />
   <img src="https://streak-stats.demolab.com?user=aleon-toltiq&background=0D0433&border=32CD32&stroke=32CD32&ring=FF2E88&fire=FF9A00&currStreakNum=FFE600&currStreakLabel=FF2E88&sideNums=00C8FF&sideLabels=32CD32&dates=B45CFF&hide_border=false" alt="GitHub commit streak" />
